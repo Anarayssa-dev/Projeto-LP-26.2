@@ -1,30 +1,158 @@
-# 🖥️: Projeto Multiping  
-Projeto desenvolvido na disciplina Linguagens de Programação em 2026.2, essa disciplina visa estudar conceitos de linguagens de programação e implicações deles na construção de softwares. O entendimento desses conceitos facilita ao programador desenvolver softwares mais eficientes e com menos erros. A turma selecionou a linguagem GoLang como a principal LP que deve ser utilizada, cada grupo escolhe o tema do projeto que deseja desenvolver com a LP!
+<h1 align="center"> :ping_pong:{Multiping}</h1>
+<div align="center">
+  <strong> 🦦 ⚙️ 🌐</strong>
+</div>
+<div align="center">
+  <b>Um projeto incrível com Golang, Ping e Conceitos de LP!</b>
+</div>
+<br/>
 
-## 🤓 Visão Geral 
+Este repositório contém um projeto desenvolvido na disciplina Linguagens de Programação em 2026.2, sob a orientação do docente Marcelo Ladeira. O principal objetivo é  aplicar conceitos de paralelismo, controle de subprograma e dentre outros correlacionados na construção de uma ferramenta de <b>"Multiping"</b> em sistemas linux utilizando Golang como linguagem principal.
 
-### :octocat: Projeto do grupo
+Neste arquivo README, você encontrará um guia passo a passo para abrir o projeto em seu ambiente local.
 
-[...]
+<div align="center">
+  
+| |[Home](#-ping_pongmultiping) || [Ferramentas Utilizadas](#ferramentas-utilizadas) || [Executando o Projeto](#executando-o-projeto) | | [Integrantes](#octocat-integrantes)||
+|--|-- | -- | -- | -- | -- |-- |--|--|
 
-### :octocat: Integrantes
-
-Nome | matricula | Github: @ 
----|---|---
-Analyce Rayssa Silva Nunes | 211026548 | @dd
-João Paulo Silva Mendes | 242026187 | @dd
-Pedro Augusto Martins dos Santos | 242024692 | @dd
-Pedro Lucas Alves Cesário | 252013093 | @dd
+</div>
 
 
-### Entregaveis
+## Ferramentas Utilizadas
 
-A repository is where your project work happens--think of it as your project folder. It contains all of your project’s files and revision history.  You can work within a repository alone or invite others to collaborate with you on those files.
+Antes de começar, certifique-se de que você tenha as seguintes ferramentas instaladas em sua máquina:
 
-* 1º seminário de acompanhamento do projeto da disciplina
+- Golang (versão 1.5+)🦦
+- Linux (distro utilizada foi Ubuntu, mas pode ser outras ) 🐧
+- [...]
+
+## Executando o Projeto  
+
+Siga as instruções abaixo para executar o projeto em seu ambiente local:
+
+
+#### Configuração do Ambiente
+<details>
+
+<summary> Detalhes </summary>
+  
+1. **Baixe Go**
+   Acesse o site oficial https://go.dev/learn/ e verifique no terminal `Ctrl+Alt+t` a versão mais recente.
+   
+3. **Clone o repositório:**
+
+   ```
+   https://github.com/Anarayssa-dev/Projeto-LP-26.2.git
+   ```
+
+4. **Navegue até o diretório do projeto:**
+
+   ```
+   cd ./Projeto-LP-26.2.git
+   ```
+
+5. **Verifique as dependências:**
+   Verificar se há erros nas dependencias
+   ```
+   go vet ./...
+   ```
+   depois esse:
+
+   ```
+   go build ./...
+   ```
+
+</details>
+
+
+#### Execução e simulação 
+
+<details>
+
+<summary> Detalhes </summary>
+  
+
+1. **Execute o servidor:**
+
+   ```
+   go run -race ./pkg/cli [Endereço a ser pingado] [127.0.0.1] [8.8.8.8]
+   ```
+
+2. **Acesse a aplicação:**
+
+   Abra o seu navegador e digite o seguinte endereço:
+
+   ```
+   http://localhost:5000
+   ```
+
+   Agora você pode começar a utilizar a aplicação, criar, visualizar, atualizar e excluir tarefas.
+
+</details>
+
+
+#### Exemplos
+<details>
+
+<summary> Detalhes </summary>
+  
+1. **Respostas possíveis:**
+
+   ```
+   $ go run -race ./pkg/cli 127.0.0.1 8.8.8.8
+    ALVO       ENDEREÇOS RESOLVIDOS  STATUS
+    127.0.0.1  127.0.0.1             RESOLVIDO
+    8.8.8.8    8.8.8.8               RESOLVIDO
     
-    Nesse seminário é necessário apenas que cada grupo o tema do projeto que deseja desenvolver e justifique, utilizando o domínio de aplicação, o usuário característico e as premissas de projeto da LP a ser utilizada, porque ela é a LP adequada para construir o projeto. Não é necessário enviar slides para esse Moodle!
+    Pings
+    [127.0.0.1]: FALHA | RTT: 0s
+    [8.8.8.8]: FALHA | RTT: 0s
+   ```
 
+</details>
 
-## 📚  Recursos
-* [O que é GO?](https://go.dev/doc/) 
+## :octocat: Integrantes
+Grupo formado no projeto disciplina LP
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/Anarayssa-dev" title= "Analyce Rayssa Silva Nunes">
+        <img src="https://avatars.githubusercontent.com/u/271531088?s=400&u=ed3043d35b20c5791863035cf80fb2540bf97647&v=4" width="100" alt="Foto da Analyce Rayssa  no GitHub"/><br>
+        <sub>
+          <b> Analyce Rayssa S. Nunes | @Anarayssa-dev </b>
+        </sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/Jhumpter" title="Perfil do João Paulo Silva Mendes no GitHub">
+        <img src="https://avatars.githubusercontent.com/u/166866912?v=4" width="100" alt="Foto do João Paulo Silva Mendes no GitHub"/><br>
+        <sub>
+          <b>João Paulo Silva Mendes | @Jhumpter</b>
+        </sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/Pekrio" title="Perfil do Pedro Augusto Martins dos Santos no GitHub">
+        <img src="https://avatars.githubusercontent.com/u/60829399?v=4" width="100" alt="Foto do Pedro Augusto Martins dos Santos no GitHub"/><br>
+        <sub>
+          <b>Pedro Augusto M. dos Santos | @Pekrio </b>
+        </sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/PedroLucas1654" title="Perfil do Pedro Lucas Alves Cesário no GitHub">
+        <img src="https://avatars.githubusercontent.com/u/242047883?v=4" width="100" alt="Foto do Pedro Lucas Alves Cesário no GitHub"/><br>
+        <sub>
+          <b>Pedro Lucas A. Cesário | @PedroLucas1654 </b>
+        </sub>
+      </a>
+    </td>
+  </tr>
+</table>
+
+## 📚  Fontes & Recursos
+* [O que é GO?](https://go.dev/doc/)
+*   <img alt="GO" height="30" width="30" src="https://github.com/gui-bus/TechIcons/blob/main/Light/GO.svg">
+

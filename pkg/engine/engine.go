@@ -4,13 +4,17 @@ import(
 	"context"
 	"net"
 	"time"
-	
+
 	"github.com/Anarayssa-dev/Projeto-LP-26.2/pkg/icmp"
 	)
-		
+	
+	
+func PingSingleHost(ctx context.Context, target net.IP) PingResult{
+	return PingSingleWithPort(ctx, target, 33434)
+}
 		
 //  Função que envia a requisão ICMP, recebe a resposta, calcula o RTT(tempo de ida e volta) e define um timeout do contexto
-func PingSingleHost(ctx context.Context, target net.IP) PingResult{
+func PingSingleWithPort(ctx context.Context, target net.IP, port int) PingResult{
 
 	// Definir um tempo limite para o subcontexto
 	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
@@ -54,7 +58,7 @@ func PingSingleHost(ctx context.Context, target net.IP) PingResult{
 	}
 	
 	// Endereço de destino com a porta 0 para ipv4
-	addrCliente := &net.UDPAddr{IP: target, Port: 0}
+	addrCliente := &net.UDPAddr{IP: target, Port: port}
 	
 	// Ping: Enviar uma mensagem ICMP e iniciar o time
 	start := time.Now()
@@ -73,6 +77,7 @@ func PingSingleHost(ctx context.Context, target net.IP) PingResult{
 	
 	if ok {
 		erro = conCliente.SetReadDeadline(deadline)
+		
 		if erro != nil { 
 			return PingResult{
 			    Target:    target.String(),
