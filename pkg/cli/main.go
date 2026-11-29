@@ -7,6 +7,11 @@ import(
 	"strings"
 	"text/tabwriter"
 	"time"
+	"net"
+	"context"
+	"os/signal"
+	
+	"github.com/Anarayssa-dev/Projeto-LP-26.2/pkg/engine"
 )
 
 const (
@@ -33,7 +38,7 @@ func main() {
 	if err != nil {
 		printError(err)
 	}
-
+	
 	//Printando os alvos
 	table := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
 	fmt.Fprintln(table, "ALVO\tENDEREÇOS RESOLVIDOS\tSTATUS")
@@ -56,10 +61,53 @@ func main() {
 		return
 	}
 
-	delay := programFlags.i
-	times := programFlags.c
+	// delay := programFlags.i
+	// times := programFlags.c
 
 	//Enviando pacotes
+	
+	// ADD: Para disparo do Multiping precisa de net.IP
+	var targets []net.IP
+	for _, host := range hosts {
+		resolvedIPs, ok := ips[host]
+		if ok {
+			targets = append(targets, resolvedIPs...)
+		}
+	}
+	
+	// Caso não tenha nenhum target na lista
+	if len(targets) == 0 {
+		printError(fmt.Errorf("nenhum IP resolvido para realizar o ping"))
+		return
+	}
+	
+	// Definir um notificação de parada em caso de Ctrl+C
+	sinalCtx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer stop()
+	
+	// Definir um tempo limite para o subcontexto com 3 seg antes de entrar em goroutina
+	ctx, cancel := context.WithTimeout(sinalCtx, 5*time.Second)
+	defer cancel()
+	
+	
+	// Criar um channel para o disparo de multiping
+	resultsChan := make(chan engine.PingResult)
+	
+	// Disparar o Multiping
+	go engine.MultiPing(ctx, targets, resultsChan)
+	
+	fmt.Println("\nPings")
+	
+	for res := range resultsChan {
+		status := "FALHA"
+		
+		if res.Success{ status = "Sucessos";}
+		
+		msg := fmt.Sprintf("[%s]: %s | RTT: %s", res.Target, status, res.RTT)
+		fmt.Println(colorize(msg, colorCyan, os.Stdout))
+	}
+	
+	/*
 	fmt.Println("\nEnvio:")
 	for packet := 1; packet <= times; packet++ {
 		for _, host := range hosts {
@@ -73,6 +121,7 @@ func main() {
 			time.Sleep(time.Duration(delay) * time.Millisecond)
 		}
 	}
+	*/
 
 }
 
