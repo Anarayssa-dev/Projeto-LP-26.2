@@ -87,7 +87,8 @@ func Run() {
 	defer stop()
 	
 	// Definir um tempo limite para o subcontexto com 3 seg antes de entrar em goroutina
-	ctx, cancel := context.WithTimeout(sinalCtx, 10*time.Second)
+	totalTimeout := time.Duration(programFlags.c-1)*delay + timeout + time.Second
+	ctx, cancel := context.WithTimeout(sinalCtx, totalTimeout)
 	defer cancel()
 	
 	
