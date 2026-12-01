@@ -85,8 +85,9 @@ func Marshal(msg Message) ([]byte, error) {
 	return buf, nil
 }
 
+// ParseMessage transforma os bytes de um pacote ICMP Echo em Message.
+// São aceitos somente Echo Request e Echo Reply, que possuem cabeçalho de 8 bytes.
 func ParseMessage(b []byte) (*Message, error) {
-	// O Pacote precisa ter no minimo 8 bytes do header
 	if len(b) < 8 {
 		return nil, ErrBufferTooShort
 	}
@@ -95,24 +96,19 @@ func ParseMessage(b []byte) (*Message, error) {
 		return nil, ErrChecksumMismatch
 	}
 
-	// Extrai o campos dos cabeçalhos
-	header := ICMPHeader{
-		Type:     b[0],
-		Code:     b[1],
-		Checksum: binary.BigEndian.Uint16(b[2:4]),
-		ID:       binary.BigEndian.Uint16(b[4:6]),
-		Sequence: binary.BigEndian.Uint16(b[6:8]),
-	}
-
-	// Copia os bytes restantes para o payload
-	var data []byte
-	if len(b) > 8 {
-		data = make([]byte, len(b)-8)
-		copy(data, b[8:])
+	msgType := b[0]
+	if msgType != TypeEchoRequest && msgType != TypeEchoReply {
+		return nil, ErrInvalidType
 	}
 
 	return &Message{
-		Header: header,
-		Data:   data,
+		Header: ICMPHeader{
+			Type:     msgType,
+			Code:     b[1],
+			Checksum: binary.BigEndian.Uint16(b[2:4]),
+			ID:       binary.BigEndian.Uint16(b[4:6]),
+			Sequence: binary.BigEndian.Uint16(b[6:8]),
+		},
+		Data: append([]byte(nil), b[8:]...),
 	}, nil
 }
