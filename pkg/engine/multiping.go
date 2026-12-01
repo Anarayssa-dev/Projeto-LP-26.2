@@ -23,19 +23,23 @@ func MultiPing(ctx context.Context, targets []net.IP, resultsChan chan<- PingRes
 			
 			wg.Add(1)   // Incrementar o contador wg
 			
-			go func(ip net.IP) {
+			go func(ip net.IP, seq int) {
 				defer wg.Done()  // Decrementa o contador
 				
-				pingReply := PingSingleHost(ctx, ip, timeout) 
+				pingReply := PingSingleHost(ctx, ip, seq, timeout) 
 				select{
 					// Fechar o resultsChan depois do processo das goroutine e verificar o ctx.Done() em caso de Ctrl+C
 					case resultsChan <- pingReply: 
 					case <- ctx.Done():
 				}
-			}(target)
+			}(target, i+1)
 		}
 		if i != times-1{
-			time.Sleep(delay)
+			select {
+			case <-time.After(delay):
+			case <-ctx.Done():
+				break
+			}
 		}
 	}
 	

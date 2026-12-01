@@ -9,7 +9,6 @@ import(
 	"time"
 	"net"
 	"context"
-	"os/signal"
 	
 	"github.com/Anarayssa-dev/Projeto-LP-26.2/pkg/engine"
 )
@@ -82,40 +81,25 @@ func Run() {
 		return
 	}
 	
-	// Definir um notificação de parada em caso de Ctrl+C
-	sinalCtx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
-	defer stop()
-	
-	// Definir um tempo limite para o subcontexto com 3 seg antes de entrar em goroutina
-	ctx, cancel := context.WithTimeout(sinalCtx, 10*time.Second)
-	defer cancel()
-	
-	
-	// Criar um channel para o disparo de multiping
-	resultsChan := make(chan engine.PingResult)
-	
-	// Disparar o Multiping
-	go engine.MultiPing(ctx, targets, resultsChan, times, delay, timeout)
-	
 	fmt.Println("\nPings")
-	
-	for res := range resultsChan {		
-		if res.Success{ 
-			ipMessage := fmt.Sprintf("[%s]: ", res.Target)
-			rttMessage := fmt.Sprintf(" | RTT: %s", res.RTT)
 
-			fmt.Println(colorize(ipMessage, colorCyan, os.Stdout)+
-						colorize("SUCESSO", colorGreen, os.Stdout)+
-						colorize(rttMessage, colorCyan, os.Stdout))
-		}else{
-			ipMessage := fmt.Sprintf("[%s]: ", res.Target)
-			errorMessage := fmt.Sprintf(" | Erro: %s", res.Error)
+	multiPingRunner := func(ctx context.Context, targets []net.IP, resultsChan chan<- engine.PingResult) {
+		engine.MultiPing(ctx, targets, resultsChan, times, delay, timeout)
+	}
 
-			fmt.Println(colorize(ipMessage, colorCyan, os.Stdout)+
-						colorize("FALHA", colorRed, os.Stdout)+
-						colorize(errorMessage, colorCyan, os.Stdout))
+	onResult := func(res engine.PingResult) {
+		if res.Success {
+			msg := fmt.Sprintf("[%s]: SUCESSO | RTT: %s", res.Target, res.RTT)
+			fmt.Println(colorize(msg, colorGreen, os.Stdout))
+		} else {
+			msg := fmt.Sprintf("[%s]: FALHA   | Erro: %v", res.Target, res.Error)
+			fmt.Println(colorize(msg, colorRed, os.Stdout))
 		}
-		
+	}
+
+	if err := engine.RunWithGracefulShutdownAndCallback(targets, multiPingRunner, os.Stdout, onResult); err != nil {
+		printError(fmt.Errorf("erro durante a execução dos pings: %w", err))
+		os.Exit(1)
 	}
 	
 	/*

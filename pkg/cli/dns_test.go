@@ -37,22 +37,23 @@ func TestResolveTargetsAcceptsIPv6(t *testing.T) {
 	})
 
 	got, err := ResolveTargets([]string{"2001:db8::1"})
-	if err != nil {
-		t.Fatalf("ResolveTargets() erro inesperado: %v", err)
+	if err == nil {
+		t.Fatal("esperava erro para endereço IPv6 não suportado")
 	}
-	want := net.ParseIP("2001:db8::1")
-	if ips := got["2001:db8::1"]; len(ips) != 1 || !ips[0].Equal(want) {
-		t.Fatalf("resultado IPv6 inesperado: %#v", got)
+	if len(got) != 0 {
+		t.Fatalf("não esperava IPs resolvidos para IPv6: %#v", got)
 	}
 }
 
 func TestResolveTargetsResolvesDomain(t *testing.T) {
-	expected := []net.IP{net.ParseIP("192.0.2.30"), net.ParseIP("2001:db8::30")}
+	dnsResponse := []net.IP{net.ParseIP("192.0.2.30"), net.ParseIP("2001:db8::30")}
+	expected := []net.IP{net.ParseIP("192.0.2.30").To4()}
+
 	withLookupIP(t, func(host string) ([]net.IP, error) {
 		if host != "exemplo.test" {
 			t.Fatalf("domínio consultado inesperado: %q", host)
 		}
-		return expected, nil
+		return dnsResponse, nil
 	})
 
 	got, err := ResolveTargets([]string{"exemplo.test"})

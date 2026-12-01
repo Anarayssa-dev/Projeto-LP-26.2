@@ -14,17 +14,29 @@ func ResolveTargets(hosts []string) (map[string][]net.IP, error) {
 	var failedTargets []string
 
 	for _, target := range hosts {
-		// Se o alvo já for um IP, não é necessário consultar o DNS.
+		// Se o alvo já for um IP, valida se é IPv4 antes de adicionar.
 		if ip := net.ParseIP(target); ip != nil {
-			ips[target] = []net.IP{ip}
+			if ipv4 := ip.To4(); ipv4 != nil {
+				ips[target] = []net.IP{ipv4}
+			} else {
+				failedTargets = append(failedTargets, target)
+			}
 			continue
 		}
 
-		// Se o alvo for um domínio, tenta resolver seu endereço.
+		// Se o alvo for um domínio, resolve e mantém apenas os endereços IPv4.
 		domainIPs, err := lookupIP(target)
-		if err == nil && len(domainIPs) > 0 {
-			ips[target] = domainIPs
-			continue
+		if err == nil {
+			var ipv4s []net.IP
+			for _, ip := range domainIPs {
+				if ipv4 := ip.To4(); ipv4 != nil {
+					ipv4s = append(ipv4s, ipv4)
+				}
+			}
+			if len(ipv4s) > 0 {
+				ips[target] = ipv4s
+				continue
+			}
 		}
 
 		failedTargets = append(failedTargets, target)
