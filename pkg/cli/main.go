@@ -61,8 +61,8 @@ func main() {
 		return
 	}
 
-	// delay := programFlags.i
-	// times := programFlags.c
+	delay := time.Duration(programFlags.i) * time.Millisecond
+	times := programFlags.c
 
 	//Enviando pacotes
 	
@@ -86,7 +86,7 @@ func main() {
 	defer stop()
 	
 	// Definir um tempo limite para o subcontexto com 3 seg antes de entrar em goroutina
-	ctx, cancel := context.WithTimeout(sinalCtx, 5*time.Second)
+	ctx, cancel := context.WithTimeout(sinalCtx, 10*time.Second)
 	defer cancel()
 	
 	
@@ -94,14 +94,14 @@ func main() {
 	resultsChan := make(chan engine.PingResult)
 	
 	// Disparar o Multiping
-	go engine.MultiPing(ctx, targets, resultsChan)
+	go engine.MultiPing(ctx, targets, resultsChan, times, delay)
 	
 	fmt.Println("\nPings")
 	
 	for res := range resultsChan {
 		status := "FALHA"
 		
-		if res.Success{ status = "Sucessos";}
+		if res.Success{ status = "SUCESSO";}
 		
 		msg := fmt.Sprintf("[%s]: %s | RTT: %s", res.Target, status, res.RTT)
 		fmt.Println(colorize(msg, colorCyan, os.Stdout))

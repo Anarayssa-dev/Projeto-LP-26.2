@@ -1,37 +1,44 @@
-package engine 
+package engine
 
 import (
-	"net"
 	"context"
+	"net"
 	"sync"
-	)
+	"time"
+)
 
-// Função 
-func MultiPing(ctx context.Context, targets []net.IP, resultsChan chan<- PingResult){
+// Função
+func MultiPing(ctx context.Context, targets []net.IP, resultsChan chan<- PingResult, times int, delay time.Duration){
 	
 	defer close(resultsChan)
 	
 	// Usando sync.WaitGroup para ter uma espera pra cada goroutines
 	var wg sync.WaitGroup
 	
-	// Criando uma goroutine para cada IP e enviar os resultados pelo canal
-	for _, target := range targets {
-		// Verificar o ctx.Done() em caso de Ctrl+C antes de iterar
-		if ctx.Err() != nil {break}
-		
-		wg.Add(1)   // Incrementar o contador wg
-		
-		go func(ip net.IP) {
-			defer wg.Done()  // Decrementa o contador
+	for i:=0;i<times;i++{
+		// Criando uma goroutine para cada IP e enviar os resultados pelo canal
+		for _, target := range targets {
+			// Verificar o ctx.Done() em caso de Ctrl+C antes de iterar
+			if ctx.Err() != nil {break}
 			
-			pingReply := PingSingleHost(ctx, ip) 
-			select{
-				// Fechar o resultsChan depois do processo das goroutine e verificar o ctx.Done() em caso de Ctrl+C
-				case resultsChan <- pingReply: 
-				case <- ctx.Done():
-			}
-		}(target)
+			wg.Add(1)   // Incrementar o contador wg
+			
+			go func(ip net.IP) {
+				defer wg.Done()  // Decrementa o contador
+				
+				pingReply := PingSingleHost(ctx, ip) 
+				select{
+					// Fechar o resultsChan depois do processo das goroutine e verificar o ctx.Done() em caso de Ctrl+C
+					case resultsChan <- pingReply: 
+					case <- ctx.Done():
+				}
+			}(target)
+		}
+		if i != times-1{
+			time.Sleep(delay)
+		}
 	}
+	
 	// Espere cada chamada
 	wg.Wait()
 }
