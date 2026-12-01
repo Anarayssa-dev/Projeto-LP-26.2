@@ -3,7 +3,7 @@ package icmp
 import "testing"
 
 func TestCallUDP_Pass(t *testing.T ){
-	conCliente, erro := SocketUDP4("0.0.0.0:0")
+	conCliente, erro := SocketICMP4("0.0.0.0")
 	if erro != nil { 
 		t.Fatalf("Sem conexão, erro %v ", erro) 
 	}
@@ -15,7 +15,7 @@ func TestCallUDP_Pass(t *testing.T ){
 }
 
 func TestCallUDP_Fail(t *testing.T ){
-	conCliente, erro := SocketUDP4("endereco_invalido")
+	conCliente, erro := SocketICMP4("endereco_invalido")
 
 	if erro == nil {
 		if conCliente != nil { defer conCliente.Close()}

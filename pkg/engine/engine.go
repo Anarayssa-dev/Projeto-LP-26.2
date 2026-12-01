@@ -4,25 +4,21 @@ import(
 	"context"
 	"net"
 	"time"
+	"os"
 
 	"github.com/Anarayssa-dev/Projeto-LP-26.2/pkg/icmp"
 	)
 	
 	
-func PingSingleHost(ctx context.Context, target net.IP) PingResult{
-	return PingSingleWithPort(ctx, target, 33434)
-}
-		
 //  Função que envia a requisão ICMP, recebe a resposta, calcula o RTT(tempo de ida e volta) e define um timeout do contexto
-func PingSingleWithPort(ctx context.Context, target net.IP, port int) PingResult{
+func PingSingleHost(ctx context.Context, target net.IP) PingResult{
 
 	// Definir um tempo limite para o subcontexto
 	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
 
 	// Abrir a conexão do socket com o endereço local 
-	conCliente, erro := icmp.SocketUDP4("0.0.0.0:0")
-	
+	conCliente, erro := icmp.SocketICMP4("0.0.0.0")
 	if erro != nil { 
 		return PingResult{
 		    Target:    target.String(),
@@ -34,21 +30,12 @@ func PingSingleWithPort(ctx context.Context, target net.IP, port int) PingResult
 	defer conCliente.Close()
 	
 	
-	// Estabeleceu conexão, gere uma mensagem Echo Request   
-	msg := icmp.Message{
-		Header: icmp.ICMPHeader{
-			Type :    8,  // Tipo da mensagem Echo Request 
-			Code:     0,  // Código da mensagem
-			Checksum: 0,  // Auto explicativo
-			ID:       1 ,// Identificador
-			Sequence: 1, // Numero da sequencia do pacote,
-		},
-		
-		Data: []byte("ping"),
-	}
+	// Estabeleceu conexão, gere uma mensagem Echo Request  
 	
-	// Preparar a mensagem para o Ping, em caso de erro, retorne o tipo de erro e feche a conexão
-	dados, erro := icmp.Marshal(msg)
+	id := os.Getpid() & 0xffff // ID compativel com a porta local
+	seq := 1
+	
+	pacote, erro := icmp.MarshalEchoRequest(id, seq, []byte("ping"))
 	if erro != nil { 
 		return PingResult{
 		    Target:    target.String(),
@@ -57,13 +44,13 @@ func PingSingleWithPort(ctx context.Context, target net.IP, port int) PingResult
 		}
 	}
 	
-	// Endereço de destino com a porta 0 para ipv4
-	addrCliente := &net.UDPAddr{IP: target, Port: port}
+	// Endereço de destino para ipv4
+	addrCliente := &net.UDPAddr{IP: target}
 	
 	// Ping: Enviar uma mensagem ICMP e iniciar o time
 	start := time.Now()
 	
-	_, erro = conCliente.WriteTo(dados, addrCliente)
+	_, erro = conCliente.WriteTo(pacote, addrCliente)
 	if erro != nil { 
 		return PingResult{
 		    Target:    target.String(),
@@ -88,7 +75,7 @@ func PingSingleWithPort(ctx context.Context, target net.IP, port int) PingResult
 	}
 
 	// Leia os dados vindo do Cliente
-	buffer := make([]byte, 1024)
+	buffer := make([]byte, 1500)
 	for {
 		dadosReply, _, erro := conCliente.ReadFrom(buffer)
 		
@@ -101,12 +88,11 @@ func PingSingleWithPort(ctx context.Context, target net.IP, port int) PingResult
 			
 		}
 		
-		// Parsing ICMP packets
-		msgReply, erro := icmp.ParseMessage(buffer[:dadosReply])
+		// Parsing do pacotes ICMP
+		_, seqReply, _, erro := icmp.ParseEchoReply(buffer[:dadosReply])
 		
 		// Se não for um Echo Reply, continue até o deadline
-		if erro != nil || msgReply.Header.Type != icmp.TypeEchoReply { continue } 
-		
+		if erro != nil ||  seqReply != seq { continue } 
 		// Tempo de ida e volta
 		duracao := time.Since(start)
 		
