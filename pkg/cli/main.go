@@ -99,13 +99,23 @@ func main() {
 	
 	fmt.Println("\nPings")
 	
-	for res := range resultsChan {
-		status := "FALHA"
+	for res := range resultsChan {		
+		if res.Success{ 
+			ipMessage := fmt.Sprintf("[%s]: ", res.Target)
+			rttMessage := fmt.Sprintf(" | RTT: %s", res.RTT)
+
+			fmt.Println(colorize(ipMessage, colorCyan, os.Stdout)+
+						colorize("SUCESSO", colorGreen, os.Stdout)+
+						colorize(rttMessage, colorCyan, os.Stdout))
+		}else{
+			ipMessage := fmt.Sprintf("[%s]: ", res.Target)
+			errorMessage := fmt.Sprintf(" | Erro: %s", res.Error)
+
+			fmt.Println(colorize(ipMessage, colorCyan, os.Stdout)+
+						colorize("FALHA", colorRed, os.Stdout)+
+						colorize(errorMessage, colorCyan, os.Stdout))
+		}
 		
-		if res.Success{ status = "SUCESSO";}
-		
-		msg := fmt.Sprintf("[%s]: %s | RTT: %s", res.Target, status, res.RTT)
-		fmt.Println(colorize(msg, colorCyan, os.Stdout))
 	}
 	
 	/*
