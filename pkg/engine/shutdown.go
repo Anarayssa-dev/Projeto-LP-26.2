@@ -20,6 +20,10 @@ type MultiPingFunc func(ctx context.Context, targets []net.IP, resultsChan chan<
 // Ao receber o sinal, cancela o contexto, continua consumindo os resultados
 // já produzidos e imprime as métricas quando o canal for fechado.
 func RunWithGracefulShutdown(targets []net.IP, multiPing MultiPingFunc, output io.Writer) error {
+	return RunWithGracefulShutdownAndCallback(targets, multiPing, output, nil)
+}
+
+func RunWithGracefulShutdownAndCallback(targets []net.IP, multiPing MultiPingFunc, output io.Writer, onResult func(PingResult)) error {
 	if multiPing == nil {
 		return fmt.Errorf("MultiPing não pode ser nil")
 	}
@@ -31,11 +35,11 @@ func RunWithGracefulShutdown(targets []net.IP, multiPing MultiPingFunc, output i
 	signal.Notify(signals, os.Interrupt, syscall.SIGTERM)
 	defer signal.Stop(signals)
 
-	return runWithSignals(targets, multiPing, output, signals)
+	return runWithSignals(targets, multiPing, output, signals, onResult)
 }
 
 // runWithSignals fica separado para permitir testes sem enviar sinais reais ao processo.
-func runWithSignals(targets []net.IP, multiPing MultiPingFunc, output io.Writer, signals <-chan os.Signal) error {
+func runWithSignals(targets []net.IP, multiPing MultiPingFunc, output io.Writer, signals <-chan os.Signal, onResult func(PingResult)    ) error {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
@@ -62,6 +66,9 @@ func runWithSignals(targets []net.IP, multiPing MultiPingFunc, output io.Writer,
 				stats[result.Target] = host
 			}
 			host.AddResult(result)
+            if onResult != nil {
+				onResult(result)
+			}
 		case <-signals:
 			if !interrupted {
 				interrupted = true

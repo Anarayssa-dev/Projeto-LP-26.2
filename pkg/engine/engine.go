@@ -2,6 +2,7 @@ package engine
 
 import(
 	"context"
+    "errors"
 	"fmt"
 	"net"
 	"os"
@@ -12,7 +13,7 @@ import(
 	
 	
 //  Função que envia a requisão ICMP, recebe a resposta, calcula o RTT(tempo de ida e volta) e define um timeout do contexto
-func PingSingleHost(ctx context.Context, target net.IP, timeout time.Duration) PingResult{
+func PingSingleHost(ctx context.Context, target net.IP, seq int, timeout time.Duration) PingResult{
 
 	// Definir um tempo limite para o subcontexto
 	ctx, cancel := context.WithTimeout(ctx, timeout)
@@ -30,12 +31,22 @@ func PingSingleHost(ctx context.Context, target net.IP, timeout time.Duration) P
 	}
 	
 	defer conCliente.Close()
+
+    // Desbloqueia ReadFrom imediatamente se o contexto for cancelado (Ctrl+C)
+	doneRead := make(chan struct{})
+	defer close(doneRead)
+	go func() {
+		select {
+		case <-ctx.Done():
+			_ = conCliente.Close()
+		case <-doneRead:
+		}
+	}()
 	
 	
 	// Estabeleceu conexão, gere uma mensagem Echo Request  
 	
 	id := os.Getpid() & 0xffff // ID compativel com a porta local
-	seq := 1
 	
 	pacote, erro := icmp.MarshalEchoRequest(id, seq, []byte("ping"))
 	if erro != nil { 
@@ -85,6 +96,14 @@ func PingSingleHost(ctx context.Context, target net.IP, timeout time.Duration) P
 		dadosReply, _, erro := conCliente.ReadFrom(buffer)
 		
 		if erro != nil { 
+            if errors.Is(ctx.Err(), context.Canceled) {
+				return PingResult{
+					Target:    target.String(),
+					Success:   false,
+					Timestamp: start,
+					Error:     fmt.Errorf("operação cancelada pelo usuário"),
+				}
+			}
 			if netErr, ok := erro.(net.Error); ok && netErr.Timeout() {
 				return PingResult{
 					Target:    target.String(),
