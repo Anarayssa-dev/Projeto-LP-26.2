@@ -26,7 +26,7 @@ func TestRunWithSignalsPrintsAccumulatedMetricsAfterInterrupt(t *testing.T) {
 
 	done := make(chan error, 1)
 	go func() {
-		done <- runWithSignals(nil, multiPing, &output, signals)
+		done <- runWithSignals(nil, multiPing, &output, signals, nil)
 	}()
 	<-started
 	signals <- syscall.SIGINT
