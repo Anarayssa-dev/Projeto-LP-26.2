@@ -1,4 +1,4 @@
-package main
+package cli
 
 import(
 	"flag"
@@ -21,7 +21,7 @@ const (
 	colorCyan  = "\033[36m"
 )
 
-func main() {
+func Run() {
 	programFlags := GetFlags()
 
 	//Valiação das flags

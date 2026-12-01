@@ -1,4 +1,4 @@
-package main
+package cli
 
 import(
 	"bufio"
@@ -6,10 +6,9 @@ import(
 )
 
 func FileToSlice(fileName string) ([]string, error){
-	//Arquivo deve estar na raiz do projeto
 
 	//Lendo o arquivo
-	file, err := os.Open(fileName)
+	file, err := os.Open("cmd/projeto/"+fileName)
 	if err != nil {
 		return nil, err
 	}

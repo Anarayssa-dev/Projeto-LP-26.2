@@ -1,4 +1,4 @@
-package main
+package cli
 
 import(
 	"fmt"
@@ -51,16 +51,17 @@ func validateFlags(flags Flags) error {
 	if flags.t <= 0 || flags.t > 5000 {
 		return fmt.Errorf("flag -t deve estar entre 1 e %d milissegundos", 5000)
 	}
-	if flags.f != "" {
+	fileName := "cmd/projeto/"+ flags.f
+	if fileName != "" {
 
-        if !strings.EqualFold(filepath.Ext(flags.f), ".txt") {
+        if !strings.EqualFold(filepath.Ext(fileName), ".txt") {
             return fmt.Errorf("flag -f deve apontar para um arquivo .txt")
         }
 
-        info, err := os.Stat(flags.f)
+        info, err := os.Stat(fileName)
 
         if err != nil {
-            return fmt.Errorf("não foi possível acessar o arquivo %q: %w", flags.f, err)
+            return fmt.Errorf("não foi possível acessar o arquivo %q: %w", fileName, err)
         }
 
         if !info.Mode().IsRegular() {
