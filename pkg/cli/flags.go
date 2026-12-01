@@ -52,7 +52,7 @@ func validateFlags(flags Flags) error {
 		return fmt.Errorf("flag -t deve estar entre 1 e %d milissegundos", 5000)
 	}
 	fileName := "cmd/projeto/"+ flags.f
-	if fileName != "" {
+	if fileName != "cmd/projeto/" {
 
         if !strings.EqualFold(filepath.Ext(fileName), ".txt") {
             return fmt.Errorf("flag -f deve apontar para um arquivo .txt")
