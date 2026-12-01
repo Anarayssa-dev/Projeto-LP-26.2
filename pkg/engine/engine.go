@@ -11,10 +11,10 @@ import(
 	
 	
 //  Função que envia a requisão ICMP, recebe a resposta, calcula o RTT(tempo de ida e volta) e define um timeout do contexto
-func PingSingleHost(ctx context.Context, target net.IP) PingResult{
+func PingSingleHost(ctx context.Context, target net.IP, timeout time.Duration) PingResult{
 
 	// Definir um tempo limite para o subcontexto
-	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 
 	// Abrir a conexão do socket com o endereço local 

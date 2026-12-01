@@ -20,7 +20,7 @@ func TestPingSingleHost_LoopbackICMPWithoutPrivileges(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
 
-	res := PingSingleHost(ctx, net.ParseIP("127.0.0.1"))
+	res := PingSingleHost(ctx, net.ParseIP("127.0.0.1"), 4000*time.Millisecond)
 
 	if res.Target != "127.0.0.1" {
 		t.Fatalf("Target = %q; esperado %q", res.Target, "127.0.0.1")

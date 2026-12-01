@@ -8,7 +8,7 @@ import (
 )
 
 // Função
-func MultiPing(ctx context.Context, targets []net.IP, resultsChan chan<- PingResult, times int, delay time.Duration){
+func MultiPing(ctx context.Context, targets []net.IP, resultsChan chan<- PingResult, times int, delay time.Duration, timeout time.Duration){
 	
 	defer close(resultsChan)
 	
@@ -26,7 +26,7 @@ func MultiPing(ctx context.Context, targets []net.IP, resultsChan chan<- PingRes
 			go func(ip net.IP) {
 				defer wg.Done()  // Decrementa o contador
 				
-				pingReply := PingSingleHost(ctx, ip) 
+				pingReply := PingSingleHost(ctx, ip, timeout) 
 				select{
 					// Fechar o resultsChan depois do processo das goroutine e verificar o ctx.Done() em caso de Ctrl+C
 					case resultsChan <- pingReply: 

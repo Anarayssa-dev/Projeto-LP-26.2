@@ -27,7 +27,7 @@ func TestMultiPing_LoopbackICMPWithoutPrivileges(t *testing.T) {
 	defer cancel()
 
 	resultsChan := make(chan PingResult, numTargets)
-	go MultiPing(ctx, targets, resultsChan, 4, time.Duration(0))
+	go MultiPing(ctx, targets, resultsChan, 4, 0*time.Millisecond, 4000*time.Millisecond)
 
 	received := 0
 	for res := range resultsChan {

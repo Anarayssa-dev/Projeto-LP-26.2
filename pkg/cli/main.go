@@ -63,6 +63,7 @@ func main() {
 
 	delay := time.Duration(programFlags.i) * time.Millisecond
 	times := programFlags.c
+	timeout := time.Duration(programFlags.t) * time.Millisecond
 
 	//Enviando pacotes
 	
@@ -94,7 +95,7 @@ func main() {
 	resultsChan := make(chan engine.PingResult)
 	
 	// Disparar o Multiping
-	go engine.MultiPing(ctx, targets, resultsChan, times, delay)
+	go engine.MultiPing(ctx, targets, resultsChan, times, delay, timeout)
 	
 	fmt.Println("\nPings")
 	
