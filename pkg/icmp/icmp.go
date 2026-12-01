@@ -29,8 +29,9 @@ type Message struct {
 }
 
 var (
-	ErrBufferTooShort = errors.New("buffer muito curto para conter um cabeçalho ICMP válido")
-	ErrInvalidType    = errors.New("tipo de pacote ICMP não suportado")
+	ErrBufferTooShort   = errors.New("buffer muito curto para conter um cabeçalho ICMP válido")
+	ErrInvalidType      = errors.New("tipo de pacote ICMP não suportado")
+	ErrChecksumMismatch = errors.New("checksum inválido: pacote ICMP corrompido")
 )
 
 func CalculateChecksum(data []byte) uint16 {
@@ -91,12 +92,16 @@ func ParseMessage(b []byte) (*Message, error) {
 		return nil, ErrBufferTooShort
 	}
 
+	if CalculateChecksum(b) != 0 {
+		return nil, ErrChecksumMismatch
+	}
+
 	msgType := b[0]
 	if msgType != TypeEchoRequest && msgType != TypeEchoReply {
 		return nil, ErrInvalidType
 	}
 
-	msg := &Message{
+	return &Message{
 		Header: ICMPHeader{
 			Type:     msgType,
 			Code:     b[1],
@@ -105,7 +110,5 @@ func ParseMessage(b []byte) (*Message, error) {
 			Sequence: binary.BigEndian.Uint16(b[6:8]),
 		},
 		Data: append([]byte(nil), b[8:]...),
-	}
-
-	return msg, nil
+	}, nil
 }
