@@ -53,11 +53,31 @@ func TestParseMessageInvalidType(t *testing.T) {
 func TestParseMessageEchoReply(t *testing.T) {
 	packet := make([]byte, 8)
 	packet[0] = TypeEchoReply
+    chk := CalculateChecksum(packet)
+	binary.BigEndian.PutUint16(packet[2:4], chk)
+
 	msg, err := ParseMessage(packet)
 	if err != nil {
 		t.Fatalf("ParseMessage() erro: %v", err)
 	}
 	if msg.Header.Type != TypeEchoReply {
 		t.Fatalf("tipo obtido %d; esperado %d", msg.Header.Type, TypeEchoReply)
+	}
+}
+
+func TestParseMessageInvalidChecksum(t *testing.T) {
+	raw, err := Marshal(Message{
+		Header: ICMPHeader{Type: TypeEchoReply, ID: 1, Sequence: 1},
+		Data:   []byte("OK"),
+	})
+	if err != nil {
+		t.Fatalf("Marshal() erro: %v", err)
+	}
+
+	raw[len(raw)-1] ^= 0xFF // corrompe o último byte
+
+	_, err = ParseMessage(raw)
+	if !errors.Is(err, ErrChecksumMismatch) {
+		t.Fatalf("esperava ErrChecksumMismatch, recebeu %v", err)
 	}
 }

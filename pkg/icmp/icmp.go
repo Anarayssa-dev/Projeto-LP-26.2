@@ -92,13 +92,13 @@ func ParseMessage(b []byte) (*Message, error) {
 		return nil, ErrBufferTooShort
 	}
 
-	if CalculateChecksum(b) != 0 {
-		return nil, ErrChecksumMismatch
-	}
-
 	msgType := b[0]
 	if msgType != TypeEchoRequest && msgType != TypeEchoReply {
 		return nil, ErrInvalidType
+	}
+
+    if CalculateChecksum(b) != 0 {
+	    return nil, ErrChecksumMismatch
 	}
 
 	return &Message{
