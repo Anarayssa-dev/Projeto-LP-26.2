@@ -2,9 +2,10 @@ package engine
 
 import(
 	"context"
+	"fmt"
 	"net"
-	"time"
 	"os"
+	"time"
 
 	"github.com/Anarayssa-dev/Projeto-LP-26.2/pkg/icmp"
 	)
@@ -24,6 +25,7 @@ func PingSingleHost(ctx context.Context, target net.IP, timeout time.Duration) P
 		    Target:    target.String(),
 		    Success:  false,
 		    Timestamp: time.Now(),
+			Error:	fmt.Errorf("erro ao abrir o socket ICMP: %w", erro),
 		}
 	}
 	
@@ -41,6 +43,7 @@ func PingSingleHost(ctx context.Context, target net.IP, timeout time.Duration) P
 		    Target:    target.String(),
 		    Success:  false,
 		    Timestamp: time.Now(),
+			Error:	fmt.Errorf("erro ao enviar o pacote Echo Request: %w", erro),
 		}
 	}
 	
@@ -56,6 +59,7 @@ func PingSingleHost(ctx context.Context, target net.IP, timeout time.Duration) P
 		    Target:    target.String(),
 		    Success:  false,
 		    Timestamp: start,
+			Error:	fmt.Errorf("erro ao enviar o pacote: %w", erro),
 		}
 	}
 	
@@ -70,6 +74,7 @@ func PingSingleHost(ctx context.Context, target net.IP, timeout time.Duration) P
 			    Target:    target.String(),
 			    Success:  false,
 			    Timestamp: start,
+				Error:	fmt.Errorf("erro ao configurar o tempo limite da leitura: %w", erro),
 			}
 		}
 	}
@@ -80,10 +85,20 @@ func PingSingleHost(ctx context.Context, target net.IP, timeout time.Duration) P
 		dadosReply, _, erro := conCliente.ReadFrom(buffer)
 		
 		if erro != nil { 
+			if netErr, ok := erro.(net.Error); ok && netErr.Timeout() {
+				return PingResult{
+					Target:    target.String(),
+					Success:   false,
+					Timestamp: start,
+					Error:     fmt.Errorf("timeout aguardando resposta após %s: %w", timeout, erro),
+				}
+			}
+
 			return PingResult{
-			    Target:    target.String(),
-			    Success:  false,
-			    Timestamp: start,
+				Target:    target.String(),
+				Success:   false,
+				Timestamp: start,
+				Error:     fmt.Errorf("erro ao ler resposta ICMP: %w", erro),
 			}
 			
 		}

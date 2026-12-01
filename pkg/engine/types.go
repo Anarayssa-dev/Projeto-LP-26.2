@@ -8,6 +8,7 @@ type PingResult struct {
     RTT       time.Duration
     Success   bool
     Timestamp time.Time
+    Error error
 }
 
 type MetricsStorage interface {
