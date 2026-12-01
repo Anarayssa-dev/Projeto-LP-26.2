@@ -3,12 +3,13 @@ package cli
 import(
 	"bufio"
 	"os"
+    "strings"
 )
 
 func FileToSlice(fileName string) ([]string, error){
 
 	//Lendo o arquivo
-	file, err := os.Open("cmd/projeto/"+fileName)
+	file, err := os.Open(fileName)
 	if err != nil {
 		return nil, err
 	}
@@ -20,8 +21,10 @@ func FileToSlice(fileName string) ([]string, error){
 
 	//Adicionando ao slice linha por linha
 	for scanner.Scan() {	//scanner.Scan() retorna True se tiver outra linha para ler
-		line := scanner.Text()
-		ipsSlice = append(ipsSlice, line)
+		line := strings.TrimSpace(scanner.Text())
+		if line != "" {
+			ipsSlice = append(ipsSlice, line)
+		}
 	}
 	
 	err = scanner.Err()
