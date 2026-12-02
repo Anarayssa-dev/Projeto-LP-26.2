@@ -18,8 +18,24 @@ Neste arquivo README, você encontrará um guia passo a passo para abrir o proje
 
 </div>
 
+## Propósito e Escopo do Sistema
 
-## Ferramentas Utilizadas
+### Premissas de projeto
+- **Concorrência nativa:** goroutines permitem executar múltiplos pings simultaneamente, sem depender de bibliotecas externas para isso.
+- **Simplicidade:** sintaxe enxuta facilita a implementação e manutenção do código.
+- **Eficiência:** compilação nativa e baixo consumo de recursos favorecem a execução de múltiplas operações de rede.
+
+### Domínio de aplicação
+- **Aplicações de rede:** Go oferece bibliotecas nativas para resolução DNS e comunicação de rede.
+- **Ferramentas CLI:** possui suporte à criação de programas executados diretamente pelo terminal, com argumentos e flags.
+- **Sistemas concorrentes:** é adequada para aplicações que precisam monitorar vários hosts simultaneamente.
+
+### Usuário característico
+- **Desenvolvedores e administradores de redes:** profissionais que precisam monitorar conectividade e diagnosticar problemas de comunicação.
+- **Desenvolvedores de ferramentas de infraestrutura:** usuários que valorizam desempenho, portabilidade e facilidade de manutenção.
+- **Programadores que trabalham com concorrência:** pessoas que precisam executar e coordenar múltiplas tarefas simultaneamente.
+
+### Ferramentas Utilizadas
 
 Antes de começar, certifique-se de que você tenha as seguintes ferramentas instaladas em sua máquina:
 
@@ -27,7 +43,7 @@ Antes de começar, certifique-se de que você tenha as seguintes ferramentas ins
 - Sistema operacional compatível com a implementação de sockets utilizada.
 - Conexão de rede para realizar consultas a hosts externos.
 
-## Executando o Projeto  
+### Executando o Projeto  
 
 Siga as instruções abaixo para executar o projeto em seu ambiente local:
 
