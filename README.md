@@ -13,12 +13,12 @@ Neste arquivo README, você encontrará um guia passo a passo para abrir o proje
 
 <div align="center">
   
-| |[Home](#-ping_pongmultiping) || [Ferramentas Utilizadas](#ferramentas-utilizadas) || [Executando o Projeto](#executando-o-projeto) | | [Integrantes](#octocat-integrantes)|| [Wiki](https://github.com/Anarayssa-dev/Projeto-LP-26.2/wiki#wiki--projeto-multiping) | |
-|--|-- | -- | -- | -- | -- |-- |--|--| --|--|
+| |[Home](#-ping_pongmultiping) ||[Propósito do Sistema](#propósito-do-sistema)||[Ferramentas Utilizadas](#ferramentas-utilizadas) || [Executando o Projeto](#executando-o-projeto) | | [Integrantes](#octocat-integrantes)|| [Wiki](https://github.com/Anarayssa-dev/Projeto-LP-26.2/wiki#wiki--projeto-multiping) | |
+|--|--|--|--| -- | -- | -- | -- |-- |--|--| --|--|
 
 </div>
 
-## Propósito e Escopo do Sistema
+## Propósito do Sistema
 
 ### Premissas de projeto
 - **Concorrência nativa:** goroutines permitem executar múltiplos pings simultaneamente, sem depender de bibliotecas externas para isso.
@@ -35,7 +35,7 @@ Neste arquivo README, você encontrará um guia passo a passo para abrir o proje
 - **Desenvolvedores de ferramentas de infraestrutura:** usuários que valorizam desempenho, portabilidade e facilidade de manutenção.
 - **Programadores que trabalham com concorrência:** pessoas que precisam executar e coordenar múltiplas tarefas simultaneamente.
 
-### Ferramentas Utilizadas
+## Ferramentas Utilizadas
 
 Antes de começar, certifique-se de que você tenha as seguintes ferramentas instaladas em sua máquina:
 
