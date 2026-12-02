@@ -182,5 +182,6 @@ Grupo formado no projeto disciplina LP
 
 ## 📚  Fontes & Recursos
 * [O que é GO?](https://go.dev/doc/)
-*   
+*   [Writing Ping tools using Go](https://www.sobyte.net/post/2023-05/go-ping/)
+*   [Beginner's Guide to Socket Programming in Go](https://dzone.com/articles/socket-programming-in-go)
 
