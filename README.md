@@ -23,9 +23,9 @@ Neste arquivo README, você encontrará um guia passo a passo para abrir o proje
 
 Antes de começar, certifique-se de que você tenha as seguintes ferramentas instaladas em sua máquina:
 
-- Golang (versão 1.5+)🦦
-- Linux (distro utilizada foi Ubuntu, mas pode ser outras ) 🐧
-- [...]
+- Go instalado e configurado.
+- Sistema operacional compatível com a implementação de sockets utilizada.
+- Conexão de rede para realizar consultas a hosts externos.
 
 ## Executando o Projeto  
 
@@ -63,6 +63,19 @@ Siga as instruções abaixo para executar o projeto em seu ambiente local:
    go build ./...
    ```
 
+  6. **Preparação no Linux**
+
+Para utilizar sockets ICMP sem privilégios administrativos, é necessário configurar a permissão do grupo ping no sistema.
+- Para liberar o grupo para usar sem o root:
+```bash
+sudo sysctl -w net.ipv4.ping_group_range="0 2147483647"
+sysctl net.ipv4.ping_group_range
+```
+- Teste com o comando:
+```bash 
+go run -race ./pkg/cli 127.0.0.1 8.8.8.8
+```
+
 </details>
 
 
@@ -71,23 +84,38 @@ Siga as instruções abaixo para executar o projeto em seu ambiente local:
 <details>
 
 <summary> Detalhes </summary>
-  
 
-1. **Execute o servidor:**
+1. **Execução**
 
-   ```
-   go run -race ./pkg/cli [Endereço a ser pingado] [127.0.0.1] [8.8.8.8]
-   ```
+Na pasta principal do projeto, execute:
 
-2. **Acesse a aplicação:**
+```bash
+go run .
+```
 
-   Abra o seu navegador e digite o seguinte endereço:
+Além dos IPs e domínios alvos, o usuário pode alterar as seguintes flags:
 
-   ```
-   http://localhost:5000
-   ```
+[-f arquivo.txt]: Fornece um arquivo com alvos a serem testados.
 
-   Agora você pode começar a utilizar a aplicação, criar, visualizar, atualizar e excluir tarefas.
+[-t int]: Define o tempo de timeout dos pacotes enviados, em milissegundos.
+
+[-i int]: Define o intervalo de tempo entre o envio dos pacotes, em milissegundos.
+
+[-c int]: Define a quantidade de pacotes que serão enviados para cada IP.
+
+2. **Execução dos testes**
+
+Para executar os testes unitários:
+
+```bash
+go test ./...
+```
+
+Para executar os testes com o detector de condições de corrida:
+
+```bash
+go test -race ./...
+```
 
 </details>
 
@@ -154,5 +182,5 @@ Grupo formado no projeto disciplina LP
 
 ## 📚  Fontes & Recursos
 * [O que é GO?](https://go.dev/doc/)
-*   <img alt="GO" height="30" width="30" src="https://github.com/gui-bus/TechIcons/blob/main/Light/GO.svg">
+*   
 
