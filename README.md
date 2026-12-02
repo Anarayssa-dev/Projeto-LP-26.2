@@ -13,8 +13,8 @@ Neste arquivo README, você encontrará um guia passo a passo para abrir o proje
 
 <div align="center">
   
-| |[Home](#-ping_pongmultiping) || [Ferramentas Utilizadas](#ferramentas-utilizadas) || [Executando o Projeto](#executando-o-projeto) | | [Integrantes](#octocat-integrantes)||
-|--|-- | -- | -- | -- | -- |-- |--|--|
+| |[Home](#-ping_pongmultiping) || [Ferramentas Utilizadas](#ferramentas-utilizadas) || [Executando o Projeto](#executando-o-projeto) | | [Integrantes](#octocat-integrantes)|| [Wiki](https://github.com/Anarayssa-dev/Projeto-LP-26.2/wiki#wiki--projeto-multiping) | |
+|--|-- | -- | -- | -- | -- |-- |--|--| --|--|
 
 </div>
 
