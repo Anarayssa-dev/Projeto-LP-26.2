@@ -1,10 +1,9 @@
 
-Url do site do projeto: https://github.com/Anarayssa-dev/Projeto-LP-26.2
+Video para Apresentação: https://www.youtube.com/watch?v=rMD92Oowuc4
+Site do Projeto: https://github.com/Anarayssa-dev/Projeto-LP-26.2/
 
-
-Descrição das atividades de cada membro do grupo executou:
-
-1. João Paulo- Implementar o CLI com flags personalizadas e resolução de DNS- Auxiliou na wiki- Slides e vídeo 
-2. Pedro Augusto:- Responsavel pelo Core do ICMP, montando a estrutura da mensagem e a lógica de serialização- Auxiliou na wiki- Correções de bugs 
-3. Analyce:- Gerenciar os sockets, usando concorrência e timeout (abrir socket, ping e multiping)- Auxiliou na wiki e readme
-4. Pedro Lucas- Responsavel pelos testes do projeto completo e testes unitarios, e tambem pelo armazenamento dos resultados- Auxiliou na wiki-
+O que cada um fez:
+João Paulo- Implementar o CLI com flags personalizadas e resolução de DNS- Auxiliou na wiki- Slides e vídeo 
+Pedro Augusto:- Responsavel pelo Core do ICMP, montando a estrutura da mensagem e a lógica de serialização- Auxiliou na wiki- Correções de bugs 
+Analyce:- Gerenciar os sockets, usando concorrência e timeout (abrir socket, ping e multiping)- Auxiliou na wiki e readme
+Pedro Lucas- Responsavel pelos testes do projeto completo e testes unitarios, e tambem pelo armazenamento dos resultados- Auxiliou na wiki
