@@ -1,9 +1,41 @@
+================================================================================
+INFORMAÇÕES E AVALIAÇÕES DO PROJETO MULTIPING
+================================================================================
+  Grupo: 06, Multiping
+  Membros: João Paulo, Pedro Augusto, Analyce Rayssa, Pedro Lucas
 
-Video para Apresentação: https://www.youtube.com/watch?v=rMD92Oowuc4
-Site do Projeto: https://github.com/Anarayssa-dev/Projeto-LP-26.2/
+  Video para Apresentação: https://www.youtube.com/watch?v=rMD92Oowuc4
+  Site do Projeto: https://github.com/Anarayssa-dev/Projeto-LP-26.2/
 
-O que cada um fez:
-João Paulo- Implementar o CLI com flags personalizadas e resolução de DNS- Auxiliou na wiki- Slides e vídeo 
-Pedro Augusto:- Responsavel pelo Core do ICMP, montando a estrutura da mensagem e a lógica de serialização- Auxiliou na wiki- Correções de bugs 
-Analyce:- Gerenciar os sockets, usando concorrência e timeout (abrir socket, ping e multiping)- Auxiliou na wiki e readme
-Pedro Lucas- Responsavel pelos testes do projeto completo e testes unitarios, e tambem pelo armazenamento dos resultados- Auxiliou na wiki
+Equipe & Avaliação:
+-------------------------------------------------------------------------------
+- O que cada integrante fez: 
+  * João Paulo (Papel:  Integrante 1 ): Implementar o CLI com flags personalizadas e resolução de DNS; Auxiliou na wiki; Slides e vídeo. 
+  * Pedro Augusto (Papel:  Integrante 2 ): Responsável pelo Core do ICMP, montando a estrutura da mensagem e a lógica de serialização; Auxiliou na wiki; Correções de bugs. 
+  * Analyce Rayssa (Papel:  Integrante 3 ): Gerenciar os sockets, usando concorrência e timeout (abrir socket, ping e multiping); Auxiliou na wiki e readme.
+  * Pedro Lucas (Papel:  Integrante 4 ): Responsável pelos testes do projeto completo e testes unitários, e tambem pelo armazenamento dos resultados; Auxiliou na wiki
+
+- Avaliação de cada membro:
+  Os critérios que foram levados em consideração são: Cumprimento do Papel, qualidade da entrega, prazos e compromisso, comunicacao e apoio.
+
+  * João Paulo 
+    | Pedro Augusto :=   |  Analyce Rayssa :=    |  Pedro Lucas :=     |
+
+  * Pedro Augusto 
+    | João Paulo :=      |  Analyce Rayssa :=    |  Pedro Lucas :=     |
+
+  * Analyce Rayssa 
+    | João Paulo :=      |  Pedro Augusto :=     |  Pedro Lucas :=     |
+
+  * Pedro Augusto 
+    | João Paulo :=      |  Analyce Rayssa :=    |  Pedro Lucas :=     |
+
+  * Pedro Lucas 
+    | João Paulo :=      |  Analyce Rayssa :=    |  Pedro Augusto :=   |
+
+
+    +------------+---------------+----------------+-------------+
+    | João Paulo | Pedro Augusto | Analyce Rayssa | Pedro Lucas |
+    +------------+---------------+----------------+-------------+
+    |            |               |                |             |
+    +------------+---------------+----------------+-------------+
