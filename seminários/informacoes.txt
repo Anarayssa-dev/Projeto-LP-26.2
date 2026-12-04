@@ -13,7 +13,7 @@ Equipe & Avaliação:
   * João Paulo (Papel:  Integrante 1 ): Implementar o CLI com flags personalizadas e resolução de DNS; Auxiliou na wiki; Slides e vídeo. 
   * Pedro Augusto (Papel:  Integrante 2 ): Responsável pelo Core do ICMP, montando a estrutura da mensagem e a lógica de serialização; Auxiliou na wiki; Correções de bugs. 
   * Analyce Rayssa (Papel:  Integrante 3 ): Gerenciar os sockets, usando concorrência e timeout (abrir socket, ping e multiping); Auxiliou na wiki e readme.
-  * Pedro Lucas (Papel:  Integrante 4 ): Responsável pelos testes do projeto completo e testes unitários, e tambem pelo armazenamento dos resultados; Auxiliou na wiki
+  * Pedro Lucas (Papel:  Integrante 4 ): Responsável pelos testes do projeto completo e testes unitários, e tambem pelo armazenamento dos resultados; Auxiliou na wiki.
 
 - Avaliação de cada membro:
   Os critérios que foram levados em consideração são: Cumprimento do Papel, qualidade da entrega, prazos e compromisso, comunicação e apoio. Notas entre 0 - 1.0
@@ -25,7 +25,7 @@ Equipe & Avaliação:
     | João Paulo :=      |  Analyce Rayssa :=    |  Pedro Lucas :=     |
 
   * Analyce Rayssa 
-    | João Paulo :=     |  Pedro Augusto :=     |  Pedro Lucas :=     |
+    | João Paulo := 0.99  |  Pedro Augusto :=   1.0  |  Pedro Lucas :=   0.99  |
 
   * Pedro Augusto 
     | João Paulo :=      |  Analyce Rayssa :=    |  Pedro Lucas :=     |
