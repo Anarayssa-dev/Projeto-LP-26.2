@@ -16,7 +16,7 @@ Equipe & Avaliação:
   * Pedro Lucas (Papel:  Integrante 4 ): Responsável pelos testes do projeto completo e testes unitários, e tambem pelo armazenamento dos resultados; Auxiliou na wiki
 
 - Avaliação de cada membro:
-  Os critérios que foram levados em consideração são: Cumprimento do Papel, qualidade da entrega, prazos e compromisso, comunicacao e apoio.
+  Os critérios que foram levados em consideração são: Cumprimento do Papel, qualidade da entrega, prazos e compromisso, comunicação e apoio. Notas entre 0 - 1.0
 
   * João Paulo 
     | Pedro Augusto :=   |  Analyce Rayssa :=    |  Pedro Lucas :=     |
@@ -25,7 +25,7 @@ Equipe & Avaliação:
     | João Paulo :=      |  Analyce Rayssa :=    |  Pedro Lucas :=     |
 
   * Analyce Rayssa 
-    | João Paulo :=      |  Pedro Augusto :=     |  Pedro Lucas :=     |
+    | João Paulo :=     |  Pedro Augusto :=     |  Pedro Lucas :=     |
 
   * Pedro Augusto 
     | João Paulo :=      |  Analyce Rayssa :=    |  Pedro Lucas :=     |
