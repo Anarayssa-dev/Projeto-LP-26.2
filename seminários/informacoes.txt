@@ -19,16 +19,13 @@ Equipe & Avaliação:
   Os critérios que foram levados em consideração são: Cumprimento do Papel, qualidade da entrega, prazos e compromisso, comunicação e apoio. Notas entre 0 - 1.0
 
   * João Paulo 
-    | Pedro Augusto :=   |  Analyce Rayssa :=    |  Pedro Lucas :=     |
+    | Pedro Augusto :=  0.99  |  Analyce Rayssa :=  0.98  |  Pedro Lucas :=  0.99  |
 
   * Pedro Augusto 
     | João Paulo :=      |  Analyce Rayssa :=    |  Pedro Lucas :=     |
 
   * Analyce Rayssa 
     | João Paulo := 0.99  |  Pedro Augusto :=   1.0  |  Pedro Lucas :=   0.99  |
-
-  * Pedro Augusto 
-    | João Paulo :=      |  Analyce Rayssa :=    |  Pedro Lucas :=     |
 
   * Pedro Lucas 
     | João Paulo :=      |  Analyce Rayssa :=    |  Pedro Augusto :=   |
