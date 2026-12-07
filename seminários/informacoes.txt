@@ -31,10 +31,9 @@ Equipe & Avaliação:
     | João Paulo := 0.99     |  Analyce Rayssa := 0.98   |  Pedro Augusto := 1.0  |
 
 
-
-Dps adiciono as médias por aqui
+Médias das notas:
     +------------+---------------+----------------+-------------+
     | João Paulo | Pedro Augusto | Analyce Rayssa | Pedro Lucas |
     +------------+---------------+----------------+-------------+
-    |            |               |                |             |
+    |    0.99    |       0,99    |     0,98       |     0,98    |
     +------------+---------------+----------------+-------------+
