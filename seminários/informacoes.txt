@@ -22,7 +22,7 @@ Equipe & Avaliação:
     | Pedro Augusto :=  0.99  |  Analyce Rayssa :=  0.98  |  Pedro Lucas :=  0.99  |
 
   * Pedro Augusto 
-    | João Paulo :=      |  Analyce Rayssa :=    |  Pedro Lucas :=     |
+    | João Paulo := 0.99     |  Analyce Rayssa := 0.98   |  Pedro Lucas := 0.98    |
 
   * Analyce Rayssa 
     | João Paulo := 0.99  |  Pedro Augusto :=   1.0  |  Pedro Lucas :=   0.99  |
