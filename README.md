@@ -10,12 +10,14 @@
 Este repositório contém um projeto desenvolvido na disciplina Linguagens de Programação em 2026.2, sob a orientação do docente Marcelo Ladeira. O principal objetivo é  aplicar conceitos de paralelismo, controle de subprograma e dentre outros correlacionados na construção de uma ferramenta de <b>"Multiping"</b> em sistemas linux utilizando Golang como linguagem principal.
 
 Neste arquivo README, você encontrará um guia passo a passo para abrir o projeto em seu ambiente local.
-[Trabalho LP em GO - Multiping no Linux ](https://youtu.be/rMD92Oowuc4?si=D6YPpN91zIKhl5B8)
+
 <div align="center">
   
-| |[Home](#-ping_pongmultiping) ||[Propósito do Sistema](#propósito-do-sistema)||[Ferramentas Utilizadas](#ferramentas-utilizadas) || [Executando o Projeto](#executando-o-projeto) | | [Integrantes](#octocat-integrantes)|| [Wiki](https://github.com/Anarayssa-dev/Projeto-LP-26.2/wiki#wiki--projeto-multiping) | | [▶️Youtube](https://youtu.be/rMD92Oowuc4?si=D6YPpN91zIKhl5B8) ||
-|--|--|--|--| -- | -- | -- | -- |-- |--|--| --|--|--|--|
+| |[Home](#-ping_pongmultiping) ||[Propósito do Sistema](#propósito-do-sistema)||[Ferramentas Utilizadas](#ferramentas-utilizadas) || [Executando o Projeto](#executando-o-projeto) | | [Integrantes](#octocat-integrantes)|| [Wiki](https://github.com/Anarayssa-dev/Projeto-LP-26.2/wiki#wiki--projeto-multiping) | |
+|--|--|--|--| -- | -- | -- | -- |-- |--|--| --|--|
 
+|--| [▶️Youtube](https://youtu.be/rMD92Oowuc4?si=D6YPpN91zIKhl5B8) |--|
+|--|---------------------------------------------------------------|--|
 </div>
 
 ## Propósito do Sistema
